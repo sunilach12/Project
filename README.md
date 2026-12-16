@@ -23,7 +23,7 @@ Projects will be added here as they are completed.
 
 | # | Project | Description | Technologies | Status |
 |---|---|---|---|---|
-| 1 | [Expense Record Keeping](./Project/Expense Record Keeping/) | Track income and expenses, review spending, and manage monthly category budgets. | HTML, CSS, JavaScript | In progress / Published |
+| 1 | [Expense Record Keeping](./Project/Expense-Record-Keeping/) | Track income and expenses, review spending, and manage monthly category budgets. | HTML, CSS, JavaScript | In progress / Published |
 
 > This list is updated as new projects are added. Open a project folder to read its individual README and setup instructions.
 
