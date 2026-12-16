@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Income & Expense</title>
+<meta name="claude:search" content="An income and expense tracker app. Add, edit and delete entries in Nepali rupees, compare income with spending by month, and see spending by category. A simple card layout with light and dark themes.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<h1>Income &amp; Expense</h1>
+<div id="status" class="mute">Loading…</div>
+<nav id="nav"></nav>
+<div class="card" data-v="Dashboard Reports">
+  <label class="mute">Month (clear for all time)<input type="month" id="month"></label>
+  <button type="button" id="demo">Preview with sample data</button>
+</div>
+<section data-v="Dashboard">
+  <div class="kpis" id="kpis"></div>
+  <div class="card" id="alerts" hidden></div>
+  <div class="grid">
+    <div class="card"><h2>Compare</h2><div class="tabs" id="mode"></div><div class="donut" id="ratio"><span></span></div><div id="compare"></div></div>
+    <div class="card"><h2>Where the money goes</h2><div class="donut" id="pie"><span></span></div><div id="legend"></div></div>
+  </div>
+  <div class="card"><h2>6-month income and expense</h2><div id="trend"></div></div>
+  <div class="card"><h2>Budget usage</h2><div id="budget"></div></div>
+</section>
+<form class="card" id="form" data-v="Add">
+  <select class="wide" id="type" aria-label="Type"><option>Expense<option>Income</select>
+  <input type="date" id="date" required aria-label="Date">
+  <div class="wide mute" id="bsdate"></div>
+  <input type="number" id="amount" min="0.01" step="0.01" placeholder="Amount (NPR)" required>
+  <input class="wide" id="desc" placeholder="Description" required maxlength="200">
+  <select id="cat" aria-label="Category"></select>
+  <select id="pay" aria-label="Payment method"><option>Cash<option>Bank transfer<option>Card<option>Mobile wallet</select>
+  <label class="wide" id="replabel" style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="repeat" style="width:24px;min-height:24px">Repeat every month</label>
+  <button class="main wide" id="save" disabled>Add entry</button>
+  <div class="wide over" id="warn" role="status"></div>
+</form>
+<div class="card" data-v="Reports">
+  <h2>Reports</h2>
+  <button type="button" class="main" id="csv" hidden>Download all records (CSV)</button>
+  <div class="mute" id="csvmsg" role="status"></div>
+  <label class="mute">Restore from a CSV backup<input type="file" id="file" accept=".csv,text/csv"></label>
+  <button type="button" class="main" id="imp" hidden></button>
+  <div class="tabs" id="tabs"></div>
+  <input type="date" id="day" aria-label="Report date" hidden>
+  <div id="search" hidden>
+    <label class="mute">From<input type="date" id="from"></label>
+    <label class="mute">To<input type="date" id="to"></label>
+    <input id="word" placeholder="Search description" aria-label="Search description">
+    <select id="scat" aria-label="Search category"></select>
+  </div>
+  <div id="list"></div>
+</div>
+<div class="card" data-v="Limits"><h2>Repeating entries</h2><div id="rules"></div></div>
+<form class="card" id="catform" data-v="Limits">
+  <h2 class="wide">Categories and monthly limits</h2>
+  <input id="cname" placeholder="Category name" required maxlength="40">
+  <input type="number" id="climit" min="0" step="1" placeholder="Limit (0 = none)" required>
+  <button class="wide" id="csave" disabled>Add or update category</button>
+  <div class="wide" id="catlist"></div>
+</form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.2/dist/nepali-date-converter.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
